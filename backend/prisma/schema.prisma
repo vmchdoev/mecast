@@ -1,0 +1,37 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Series {
+  id          String     @id @default(uuid())
+  title       String
+  description String?
+  author      String?
+  category    String     @default("Geral")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  episodes    Episode[]
+}
+
+model Episode {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  audioUrl    String?
+  fileName    String?
+  mimeType    String?
+  size        Int?
+  publishedAt DateTime?
+  duration    Int?
+  status      String   @default("DRAFT")
+  seriesId    String
+  series      Series   @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

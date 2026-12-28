@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: mecast-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mecast
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mecast_dev_password}
+      POSTGRES_DB: mecast
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mecast -d mecast"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

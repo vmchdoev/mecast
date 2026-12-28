@@ -1,3 +1,21 @@
+# Dependências
 node_modules/
+
+# Builds
 dist/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos locais
 *.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
