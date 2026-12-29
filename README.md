@@ -22,8 +22,6 @@ A aplicação utiliza arquitetura cliente-servidor, com frontend em Vue 3, API R
 
 ![Player do meCast](docs/screenshots/Player.png)
 
-> As capturas de tela serão adicionadas à pasta `docs/screenshots/`.
-
 ## Funcionalidades
 
 - **Gerenciamento de séries:** cadastro, listagem, edição e exclusão de séries.
@@ -177,10 +175,6 @@ Acesse o endereço apresentado pelo Vite, normalmente:
 | POST   | `/api/episodes`     | Cadastrar episódio |
 | PUT    | `/api/episodes/:id` | Atualizar episódio |
 | DELETE | `/api/episodes/:id` | Excluir episódio   |
-
-### Upload de episódios
-
-![Upload de episódios](docs/screenshots/Upload.png)
 
 ## Banco de dados
 
